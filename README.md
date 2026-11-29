@@ -4,7 +4,7 @@ Central de atendimento e requerimentos da secretaria. O aluno abre solicitaçõe
 
 Projeto de Curricularização da Extensão · 4º semestre de ADS · Identidade visual institucional em vermelho e cinza · Programação Web (PHP) e Banco de Dados (MySQL) · Prof. Me. Leonardo José de Lima Ferrucci.
 
-**Autoras:** Ana Laura, Silvia Helena e Maria Júlia.
+**Autoras:** Ana Laura, Sylvia Helena e Maria Júlia.
 
 ## Requisitos para rodar
 
