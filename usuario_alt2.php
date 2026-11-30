@@ -62,7 +62,7 @@
         exit;
     }
     if($senha_nova != ""){
-        $hash = gera_hash($senha_nova);
+        $hash = gera_hash($login, $senha_nova);//SHA-256 com salt baseado no login
         $sql = "UPDATE tb_usuarios SET senha = ? WHERE id_usuario = ?";
         $stmt = mysqli_stmt_init($con);
         if(!mysqli_stmt_prepare($stmt, $sql) ||

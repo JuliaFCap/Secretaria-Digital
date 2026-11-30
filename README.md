@@ -17,26 +17,40 @@ Projeto de Curricularização da Extensão · 4º semestre de ADS · Identidade 
 
 1. Copie a pasta `secretaria-digital` para `C:\xampp\htdocs\`.
 2. No painel do XAMPP, inicie o **Apache** e o **MySQL**.
-3. Importe `secretaria_digital.sql` pelo phpMyAdmin (aba **Importar**) ou execute `mysql -u root -p < secretaria_digital.sql`.
-   O script seleciona/cria o banco `secretaria_digital` e importa as 19 tabelas e os dados demonstrativos. Ele não apaga o banco existente; importe em um banco vazio.
+3. Abra `http://localhost/phpmyadmin`, vá na aba **Importar** e envie o arquivo `banco.sql` (ou cole o conteúdo na aba **SQL** e clique em Executar).
+   O script **apaga e recria** o banco `secretaria_digital` com as 19 tabelas, o administrador do primeiro acesso e o conteúdo inicial. Rode só na instalação.
 4. Se o seu MySQL tiver senha no usuário `root`, ajuste a variável `$senha` em `conecta.php`.
 5. Acesse `http://localhost/secretaria-digital/`.
-6. Se o banco ainda não tiver um administrador, o sistema abrirá a configuração inicial. O dump atual já contém uma conta administrativa: nesse caso, entre com as credenciais existentes. O telefone é opcional para administração e coordenação; quando informado, deve ter DDD e 10 ou 11 dígitos. O e-mail de uma conta criada pela configuração inicial será `login@secretariadigital.local`.
 
-## Primeiro acesso e senhas
+## Credencial do primeiro acesso
 
-Não há credencial padrão documentada. A tela de configuração só permite criar o primeiro administrador e fica indisponível assim que essa conta existe. O dump `secretaria_digital.sql` contém uma conta administrativa já configurada, portanto use as credenciais existentes ao importar esse snapshot. As senhas definidas pelo sistema são armazenadas com `password_hash()` e verificadas com `password_verify()`. Hashes SHA-256 antigos são aceitos durante a migração e atualizados automaticamente após um login válido.
+| Login | Senha | Nível |
+| --- | --- | --- |
+| `admin.fatec` | `Fatec@2026` | Administração |
 
-Para atualizar uma instalação existente, faça backup e execute `migrar_senhas.sql` e `migrar_campos_usuario.sql` no banco `secretaria_digital` antes de substituir os arquivos do sistema. A migração de campos preenche telefones ausentes com um placeholder inválido (e desativa o WhatsApp nesses registros), substitui os RAs fictícios dos usuários demonstrativos, gera um RA numérico para alunos sem RA e define semestre 1 para alunos sem semestre válido. Substitua os valores provisórios pelos dados corretos; não habilite avisos por WhatsApp para telefones de placeholder. O hash da senha é atualizado automaticamente após o próximo login.
+Troque a senha depois do primeiro acesso (menu com o nome → **Trocar senha**).
+
+As senhas são gravadas com **SHA-256 e salt baseado no login**: `hash("sha256", $login . $senha)`, na função `gera_hash()` de `funcoes.php`. Por isso, ao trocar o login de um usuário, é obrigatório definir uma senha nova. Se o banco ficar sem nenhum administrador, o sistema abre a tela `setup_admin.php` para criar um.
 
 ## Primeiros passos depois de instalar
 
-Todo dado entra no sistema pelas telas de cadastro. Logado com a conta de administrador criada no primeiro acesso:
+Todo dado entra no sistema pelas telas de cadastro. O conteúdo inicial que vem no `banco.sql` foi cadastrado pelas próprias telas e exportado:
 
-1. **Cadastros → Cursos:** cadastre os cursos (ex.: ADS, Gestão Empresarial).
-2. **Cadastros → Tipos de requerimento:** cadastre os tipos, o prazo de cada um, se precisa de parecer da coordenação e se exige anexo.
-3. **Cadastros → Usuários:** cadastre a secretaria, a coordenação de cada curso e os alunos.
-4. A secretaria cadastra a FAQ, as respostas prontas, os avisos do mural e as **etapas do estágio** (menu Mais → Etapas do estágio), com o modelo de cada documento.
+| Conteúdo | Quantidade |
+| --- | --- |
+| Cursos | 6 |
+| Tipos de requerimento | 9 |
+| Perguntas da FAQ | 14 |
+| Respostas prontas | 10 |
+| Etapas do estágio | 6 |
+| Avisos do mural (4 com imagem) | 5 |
+
+Tipos, FAQ, respostas, etapas e as artes do mural foram elaborados por Sylvia Helena com base no Regulamento Geral das Fatecs. Os prazos de atendimento são propostas e podem ser ajustados pela secretaria em **Cadastros → Tipos de requerimento**.
+
+Depois de instalar, logado como administrador:
+
+1. **Cadastros → Usuários:** cadastre a secretaria, a coordenação de cada curso e os alunos.
+2. **Mais → Etapas do estágio:** envie o modelo (PDF, DOC ou DOCX) de cada etapa, baixado da página de estágios da Fatec Araraquara.
 
 ## Níveis de acesso
 
@@ -56,14 +70,14 @@ O telefone é obrigatório para alunos e secretaria, mas opcional para coordena�
 | Requisito | Onde está |
 | --- | --- |
 | PHP procedural, sem orientação a objetos | Todo o código usa funções; banco com `mysqli_*` procedural |
-| MySQL/MariaDB | `secretaria_digital.sql` |
+| MySQL/MariaDB | `banco.sql` (diagrama em `docs/diagrama_banco.png`) |
 | Framework CSS | Bootstrap 5 (`css/bootstrap.min.css`) + `css/estilo.css` |
 | Página inicial `index.php` | Login, mural de avisos e FAQ |
 | Cabeçalho e rodapé idênticos | `cabecalho.php` e `rodape.php` incluídos em todas as páginas |
-| Cadastros reais | Telas `*_add.php` / `*_alt.php`; o banco inclui dados demonstrativos inativos e o primeiro admin é criado na configuração inicial |
+| Cadastros reais | Telas `*_add.php` / `*_alt.php`; o conteúdo do `banco.sql` foi cadastrado por elas |
 | Relatórios ordenáveis | `relatorios.php` (6 relatórios, incluindo estágios) e todas as listas: clique no título da coluna |
 | Gerenciamento de imagens (CRUD, upload, remoção) | Mural de avisos: `aviso_*.php`, pasta `uploads/avisos/` e modelos de documentos do estágio |
-| Senhas protegidas | `password_hash()`/`password_verify()` em `funcoes.php`, com migração automática de hashes SHA-256 antigos |
+| Senha com SHA-256 e salt baseado no login | `gera_hash()` e `verifica_senha()` em `funcoes.php`: `hash("sha256", $login . $senha)` |
 | Prepared statements | Todas as consultas com dados do usuário usam `mysqli_stmt_*` |
 | Prevenção de XSS e sanitização | `seguro()` (htmlspecialchars) em toda saída; `limpa()` e `(int)` na entrada |
 | Pelo menos 3 níveis | 4 níveis: aluno, secretaria, coordenação, administração |
@@ -76,9 +90,9 @@ O padrão de nomes segue o das aulas: `entidade_acao.php`.
 | --- | --- |
 | `conecta.php` | Conexão com o banco |
 | `funcoes.php` | Funções do sistema (segurança, sessão, histórico, upload, ordenação) |
-| `setup_admin.php` | Configuração protegida da primeira conta administrativa |
-| `migrar_senhas.sql` | Atualização do tamanho da coluna de senha em bancos existentes |
-| `migrar_campos_usuario.sql` | Preenchimento de telefones e dados acadêmicos ausentes em bancos existentes |
+| `banco.sql` | Script de geração do banco (estrutura + administrador + conteúdo inicial) |
+| `docs/diagrama_banco.png` | Diagrama do banco de dados |
+| `setup_admin.php` | Cria um administrador se o banco ficar sem nenhum |
 | `cabecalho.php`, `rodape.php` | Cabeçalho e rodapé de todas as páginas |
 | `index.php`, `login.php`, `logout.php`, `painel.php` | Entrada no sistema |
 | `*_lista.php` | Listagem com ordenação |

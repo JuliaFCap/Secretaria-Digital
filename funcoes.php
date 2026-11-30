@@ -14,24 +14,14 @@
         return trim(strip_tags((string)$texto));
     }
 
-    // Hash de senha no formato seguro do PHP
-    function gera_hash($senha){
-        $hash = password_hash($senha, PASSWORD_DEFAULT);
-        if($hash === false){
-            throw new RuntimeException("Não foi possível proteger a senha.");
-        }
-        return $hash;
+    // Hash da senha: SHA-256 com salt baseado no login
+    function gera_hash($login, $senha){
+        return hash("sha256", $login . $senha);
     }
 
-    function senha_legada($hash){
-        return preg_match("/^[a-f0-9]{64}$/", $hash) === 1;
-    }
-
+    // Confere a senha digitada com o hash gravado no banco
     function verifica_senha($login, $senha, $hash){
-        if(password_verify($senha, $hash)){
-            return true;
-        }
-        return senha_legada($hash) && hash_equals($hash, hash("sha256", $login . $senha));
+        return hash_equals((string)$hash, gera_hash($login, $senha));
     }
 
     function existe_administrador($con){

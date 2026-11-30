@@ -41,7 +41,7 @@
         header("location: senha_alt.php");
         exit;
     }
-    $hash_nova = gera_hash($nova);
+    $hash_nova = gera_hash($_SESSION['login'], $nova);
     $sql = "UPDATE tb_usuarios SET senha = ? WHERE id_usuario = ? AND senha = ?";
     $stmt = mysqli_stmt_init($con);
     if(!mysqli_stmt_prepare($stmt, $sql) ||

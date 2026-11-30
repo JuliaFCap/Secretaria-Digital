@@ -72,7 +72,7 @@
                     $_SESSION['erro'] = "O administrador já foi configurado.";
                 }
                 else{
-                    $hash = gera_hash($senha);
+                    $hash = gera_hash($login, $senha);
                     $email = $login . "@secretariadigital.local";
                     $nivel = "admin";
                     $sql = "INSERT INTO tb_usuarios (nome, login, senha, email, nivel, telefone)

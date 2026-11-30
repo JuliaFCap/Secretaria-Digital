@@ -2,11 +2,14 @@
 uploads/avisos/*
 !uploads/avisos/.htaccess
 !uploads/avisos/.gitkeep
+# imagens do mural que vêm com o banco.sql
+!uploads/avisos/20261130232601_1223.png
+!uploads/avisos/20261130232601_4488.png
+!uploads/avisos/20261130232601_5355.png
+!uploads/avisos/20261130232601_5546.png
 uploads/anexos/*
 !uploads/anexos/.htaccess
 !uploads/anexos/.gitkeep
-!uploads/anexos/comprovante.pdf
-!uploads/anexos/formulario.pdf
 uploads/modelos/*
 !uploads/modelos/.htaccess
 !uploads/modelos/.gitkeep

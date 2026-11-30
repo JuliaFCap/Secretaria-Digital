@@ -29,20 +29,7 @@
         exit;
     }
     $usuario = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    if($usuario && verifica_senha($usuario['login'], $senha, $usuario['senha'])){
-        if(senha_legada($usuario['senha']) || password_needs_rehash($usuario['senha'], PASSWORD_DEFAULT)){
-            $hash = gera_hash($senha);
-            $sql = "UPDATE tb_usuarios SET senha = ? WHERE id_usuario = ?";
-            $stmt = mysqli_stmt_init($con);
-            if(!mysqli_stmt_prepare($stmt, $sql) ||
-               !mysqli_stmt_bind_param($stmt, "si", $hash, $usuario['id_usuario']) ||
-               !mysqli_stmt_execute($stmt) ||
-               mysqli_stmt_affected_rows($stmt) != 1){
-                $_SESSION['erro'] = "Não foi possível atualizar a proteção da senha. Tente novamente.";
-                header("location: index.php");
-                exit;
-            }
-        }
+    if($usuario && verifica_senha($usuario['login'], $senha, $usuario['senha'])){//SHA-256 com salt baseado no login
         session_regenerate_id(true);//novo ID de sessão após o login (segurança)
         $_SESSION['id_usuario'] = $usuario['id_usuario'];
         $_SESSION['nome'] = $usuario['nome'];
