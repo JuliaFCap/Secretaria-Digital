@@ -21,7 +21,7 @@ Projeto de Curricularização da Extensão · 4º semestre de ADS · Identidade 
    O script cria o banco `secretaria_digital`, as 19 tabelas e os dados demonstrativos, mas não cria uma conta administrativa.
 4. Se o seu MySQL tiver senha no usuário `root`, ajuste a variável `$senha` em `conecta.php`.
 5. Acesse `http://localhost/secretaria-digital/`.
-6. Na primeira visita, o sistema abrirá a configuração do administrador. Informe nome, login no padrão `primeiro.sobrenome`, telefone e uma senha. O e-mail será criado como `login@secretariadigital.local`.
+6. Na primeira visita, o sistema abrirá a configuração do administrador. Informe nome, login no padrão `primeiro.sobrenome` e uma senha. O telefone é opcional para administração e coordenação; quando informado, deve ter DDD e 10 ou 11 dígitos. O e-mail será criado como `login@secretariadigital.local`.
 
 > O script apaga e recria o banco `secretaria_digital`. Rode só na instalação.
 
@@ -51,7 +51,7 @@ Todo dado entra no sistema pelas telas de cadastro. Logado com a conta de admini
 
 Todas as contas cadastradas (aluno, secretaria, coordenação e administração) entram pela mesma tela de login; alunos e equipe são cadastrados pela secretaria ou administração. Cada página protegida confirma no banco que a conta continua ativa e confere o nível do usuário (`verifica_nivel()` em `funcoes.php`); alunos veem apenas os próprios chamados e estágios. Digitar o endereço de uma página não permitida volta para o painel com "Acesso negado".
 
-O telefone é obrigatório para todas as contas; o RA e o semestre são obrigatórios para alunos. Secretaria, coordenação e administração não precisam de RA.
+O telefone é obrigatório para alunos e secretaria, mas opcional para coordenação e administração. Os campos de telefone aplicam máscara e aceitam até 11 dígitos; o RA e o semestre são obrigatórios para alunos. Secretaria, coordenação e administração não precisam de RA.
 
 ## Como o projeto atende aos requisitos
 

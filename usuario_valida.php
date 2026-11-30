@@ -39,11 +39,14 @@
     else if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $erro = "E-mail inválido.";
     }
-    else if($telefone == "" || strlen($telefone) > 20){
-        $erro = "Informe um telefone com até 20 caracteres.";
-    }
     else if(!in_array($nivel, array("aluno", "secretaria", "coordenacao", "admin"))){
         $erro = "Nível inválido.";
+    }
+    else if(($telefone == "" && !in_array($nivel, array("admin", "coordenacao"))) ||
+            ($telefone != "" && !in_array(strlen(telefone_digitos($telefone)), array(10, 11)))){
+        $erro = in_array($nivel, array("admin", "coordenacao"))
+            ? "Informe um telefone válido com DDD (10 ou 11 dígitos) ou deixe em branco."
+            : "Informe um telefone válido com DDD (10 ou 11 dígitos).";
     }
     else if(($nivel == "aluno" || $nivel == "coordenacao") && $curso < 1){
         $erro = "Aluno e coordenação precisam de um curso.";
@@ -64,4 +67,5 @@
     $curso_banco = ($curso > 0 && ($nivel == "aluno" || $nivel == "coordenacao")) ? $curso : null;
     $ra_banco = ($nivel == "aluno" && $ra != "") ? $ra : null;
     $semestre_banco = ($nivel == "aluno" && $semestre > 0) ? $semestre : null;
+    $telefone = ($telefone == "") ? "" : telefone_formatado($telefone);
 ?>

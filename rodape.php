@@ -12,5 +12,6 @@
     </div>
 </footer>
 <script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/telefone.js"></script>
 </body>
 </html>

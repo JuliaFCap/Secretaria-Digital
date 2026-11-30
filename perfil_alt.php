@@ -10,6 +10,7 @@
     mysqli_stmt_execute($stmt);
     $eu = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
     $integracao = busca_config($con, "whatsapp_ativo") == "1";
+    $telefone_opcional = in_array($_SESSION['nivel'], array("admin", "coordenacao"));
     $titulo = "Meus dados";
     require_once("cabecalho.php");
 ?>
@@ -25,7 +26,8 @@
             <form action="perfil_alt2.php" method="post">
                 <div class="mb-3">
                     <label for="txttelefone" class="form-label">Celular / WhatsApp</label>
-                    <input type="text" class="form-control" id="txttelefone" name="txttelefone" required maxlength="20" value="<?php echo seguro($eu['telefone']); ?>" placeholder="(16) 99999-9999">
+                    <input type="tel" inputmode="numeric" autocomplete="tel" class="form-control js-telefone" id="txttelefone" name="txttelefone" <?php echo $telefone_opcional ? "" : "required"; ?> maxlength="15" value="<?php echo seguro($eu['telefone']); ?>" placeholder="(16) 99999-9999">
+                    <?php if($telefone_opcional){ ?><div class="form-text">Opcional para administração e coordenação.</div><?php } else { ?><div class="form-text">Informe DDD e número (10 ou 11 dígitos).</div><?php } ?>
                 </div>
                 <div class="form-check mb-3">
                     <input class="form-check-input" type="checkbox" id="ckwhats" name="ckwhats" value="1" <?php if($eu['aviso_whatsapp']){ echo "checked"; } ?>>

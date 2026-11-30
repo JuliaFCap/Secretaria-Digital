@@ -36,8 +36,8 @@
         else if(!preg_match("/^[a-z]+\.[a-z]+$/", $login) || strlen($login) > 50){
             $erro = "Use o padrão primeiro.sobrenome no login, somente com letras minúsculas.";
         }
-        else if($telefone == "" || strlen($telefone) > 20){
-            $erro = "Informe um telefone com até 20 caracteres.";
+        else if($telefone != "" && !in_array(strlen(telefone_digitos($telefone)), array(10, 11))){
+            $erro = "Informe um telefone válido com DDD (10 ou 11 dígitos) ou deixe em branco.";
         }
         else if(strlen($senha) < 6 || strlen($senha) > 72){
             $erro = "A senha deve ter entre 6 e 72 bytes.";
@@ -51,6 +51,7 @@
             header("location: setup_admin.php");
             exit;
         }
+        $telefone = ($telefone == "") ? "" : telefone_formatado($telefone);
 
         $lockResult = mysqli_query($con, "SELECT GET_LOCK('secretaria_digital_setup_admin', 10) AS bloqueado");
         if($lockResult === false){
@@ -147,7 +148,8 @@
                 </div>
                 <div class="mb-3">
                     <label for="txttelefone" class="form-label">Celular / WhatsApp</label>
-                    <input type="text" class="form-control" id="txttelefone" name="txttelefone" required maxlength="20" placeholder="(16) 99999-9999">
+                    <input type="tel" inputmode="numeric" autocomplete="tel" class="form-control js-telefone" id="txttelefone" name="txttelefone" maxlength="15" placeholder="(16) 99999-9999">
+                    <div class="form-text">Opcional. Informe DDD e número (10 ou 11 dígitos), se desejar.</div>
                 </div>
                 <div class="mb-3">
                     <label for="txtsenha" class="form-label">Senha</label>

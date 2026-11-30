@@ -112,6 +112,21 @@
         return isset($nomes[$nivel]) ? $nomes[$nivel] : $nivel;
     }
 
+    function telefone_digitos($telefone){
+        return preg_replace("/\D/", "", (string)$telefone);
+    }
+
+    function telefone_formatado($telefone){
+        $digitos = telefone_digitos($telefone);
+        if(strlen($digitos) == 10){
+            return "(" . substr($digitos, 0, 2) . ") " . substr($digitos, 2, 4) . "-" . substr($digitos, 6);
+        }
+        if(strlen($digitos) == 11){
+            return "(" . substr($digitos, 0, 2) . ") " . substr($digitos, 2, 5) . "-" . substr($digitos, 7);
+        }
+        return $digitos;
+    }
+
     // Nome amigável de cada status de chamado
     function nome_status($status){
         $nomes = array(
@@ -225,7 +240,7 @@
 
     // Converte o celular para o formato internacional: (16) 99999-8888 -> 5516999998888
     function telefone_whatsapp($telefone){
-        $digitos = preg_replace("/\D/", "", (string)$telefone);
+        $digitos = telefone_digitos($telefone);
         if(strlen($digitos) == 10 || strlen($digitos) == 11){
             $digitos = "55" . $digitos;//acrescenta o código do Brasil
         }

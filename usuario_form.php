@@ -6,6 +6,7 @@
     // Antes de importar, a página define $usuario (vazio no cadastro) e $cursos
     $editando = isset($usuario['id_usuario']);
     $nivel_atual = $usuario['nivel'] ?? "aluno";
+    $telefone_opcional = in_array($nivel_atual, array("admin", "coordenacao"));
 ?>
 <div class="row g-3">
     <div class="col-md-8">
@@ -43,7 +44,8 @@
     </div>
     <div class="col-md-6">
         <label for="txttelefone" class="form-label">Celular / WhatsApp</label>
-        <input type="text" class="form-control" id="txttelefone" name="txttelefone" required maxlength="20" value="<?php echo seguro($usuario['telefone'] ?? ""); ?>" placeholder="(16) 99999-9999">
+        <input type="tel" inputmode="numeric" autocomplete="tel" class="form-control js-telefone" id="txttelefone" name="txttelefone" <?php echo $telefone_opcional ? "" : "required"; ?> maxlength="15" value="<?php echo seguro($usuario['telefone'] ?? ""); ?>" placeholder="(16) 99999-9999">
+        <div class="form-text" id="telefone-ajuda"><?php echo $telefone_opcional ? "Opcional para administração e coordenação." : "Informe DDD e número (10 ou 11 dígitos)."; ?></div>
     </div>
     <div class="col-md-6">
         <label for="selcurso" class="form-label">Curso</label>
@@ -91,12 +93,19 @@
     const campoRa = document.getElementById("txtra");
     const linhaRa = document.getElementById("campo-ra");
     const linhaSemestre = campoSemestre.closest(".col-md-3");
+    const campoTelefone = document.getElementById("txttelefone");
+    const ajudaTelefone = document.getElementById("telefone-ajuda");
     const atualizarCamposAluno = () => {
         const aluno = campoNivel.value === "aluno";
+        const telefoneOpcional = campoNivel.value === "admin" || campoNivel.value === "coordenacao";
         campoSemestre.required = aluno;
         campoRa.required = aluno;
         linhaRa.classList.toggle("d-none", !aluno);
         linhaSemestre.classList.toggle("d-none", !aluno);
+        campoTelefone.required = !telefoneOpcional;
+        ajudaTelefone.textContent = telefoneOpcional
+            ? "Opcional para administração e coordenação."
+            : "Informe DDD e número (10 ou 11 dígitos).";
     };
     if(campoNivel.tagName === "SELECT"){
         campoNivel.addEventListener("change", atualizarCamposAluno);
