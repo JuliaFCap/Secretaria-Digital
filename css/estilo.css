@@ -173,7 +173,7 @@ a:hover{ color: var(--vermelho-escuro); }
 .progress-bar{ background: var(--vermelho); }
 
 /* ---------- Mural ---------- */
-.aviso img{ width: 100%; height: 180px; object-fit: cover; }
+.aviso img{ width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #FFF; padding: 10px; display: block; }/* mostra a arte inteira, sem cortar */
 .aviso{ background: #FFF; border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; height: 100%; }
 .aviso .corpo{ padding: 14px 16px; border-top: 3px solid var(--vermelho); }
 .miniatura{ width: 90px; height: 60px; object-fit: cover; border-radius: 3px; border: 1px solid var(--borda); }
