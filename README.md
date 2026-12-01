@@ -30,6 +30,17 @@ Projeto de Curricularização da Extensão · 4º semestre de ADS · Identidade 
 
 Troque a senha depois do primeiro acesso (menu com o nome → **Trocar senha**).
 
+### Usuários de teste
+
+Todos com a senha **`Teste@123`**. Foram cadastrados pelas telas do sistema e já vêm no `banco.sql`, junto com 7 chamados de exemplo (um em cada status), declarações e mensagens no chat.
+
+| Nível | Login |
+| --- | --- |
+| Administração | `samanta.santos` |
+| Secretaria | `sofia.martins`, `carla.souza` |
+| Coordenação | `renata.almeida` (ADS), `marcos.ribeiro` (ADM), `helena.duarte` (GE), `caio.nogueira` (GC), `livia.monteiro` (GPI) |
+| Aluno | `mario.ambrosio` e `lara.mendonca` (ADS), `bruno.alves` (ADS), `pedro.azevedo` (ADM), `camila.tavares` (GE), `rafael.campos` (GC), `isabela.freire` (GPI), `diego.barros` (SI) |
+
 As senhas são gravadas com **SHA-256 e salt baseado no login**: `hash("sha256", $login . $senha)`, na função `gera_hash()` de `funcoes.php`. Por isso, ao trocar o login de um usuário, é obrigatório definir uma senha nova. Se o banco ficar sem nenhum administrador, o sistema abre a tela `setup_admin.php` para criar um.
 
 ## Primeiros passos depois de instalar
@@ -44,12 +55,14 @@ Todo dado entra no sistema pelas telas de cadastro. O conteúdo inicial que vem 
 | Respostas prontas | 10 |
 | Etapas do estágio | 6 |
 | Avisos do mural (4 com imagem) | 5 |
+| Usuários de teste | 17 (com o admin) |
+| Chamados de exemplo | 7 |
 
 Tipos, FAQ, respostas, etapas e as artes do mural foram elaborados por Sylvia Helena com base no Regulamento Geral das Fatecs. Os prazos de atendimento são propostas e podem ser ajustados pela secretaria em **Cadastros → Tipos de requerimento**.
 
 Depois de instalar, logado como administrador:
 
-1. **Cadastros → Usuários:** cadastre a secretaria, a coordenação de cada curso e os alunos.
+1. **Cadastros → Usuários:** os usuários de teste já existem; cadastre os usuários reais da unidade.
 2. **Mais → Etapas do estágio:** envie o modelo (PDF, DOC ou DOCX) de cada etapa, baixado da página de estágios da Fatec Araraquara.
 
 ## Níveis de acesso
