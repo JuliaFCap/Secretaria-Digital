@@ -11,7 +11,7 @@
     </div>
     <div class="col-md-4">
         <label for="txtcnpj" class="form-label">CNPJ</label>
-        <input type="text" class="form-control" id="txtcnpj" name="txtcnpj" maxlength="20" value="<?php echo seguro($estagio['cnpj'] ?? ""); ?>" placeholder="00.000.000/0000-00">
+        <input type="text" class="form-control js-cnpj" id="txtcnpj" name="txtcnpj" maxlength="18" inputmode="numeric" value="<?php echo seguro($estagio['cnpj'] ?? ""); ?>" placeholder="00.000.000/0000-00">
     </div>
     <div class="col-md-6">
         <label for="txtsupervisor" class="form-label">Supervisor(a) na empresa</label>

@@ -23,7 +23,7 @@
         $partes = explode(" ", trim($nome));
         $parcial = $partes[0];
         if(count($partes) > 1){
-            $parcial .= " " . mb_substr(end($partes), 0, 1) . "***";
+            $parcial .= " " . corta(end($partes), 1) . "***";
         }
         return $parcial;
     }

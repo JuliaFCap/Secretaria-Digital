@@ -29,6 +29,14 @@
     else if($email_sup != "" && !filter_var($email_sup, FILTER_VALIDATE_EMAIL)){
         $erro = "E-mail do(a) supervisor(a) inválido.";
     }
+    else if($cnpj != "" && strlen(preg_replace("/\D/", "", $cnpj)) != 14){
+        $erro = "CNPJ inválido. Use o formato 00.000.000/0000-00.";
+    }
+    // grava o CNPJ sempre no formato 00.000.000/0000-00
+    if($cnpj != ""){
+        $d = preg_replace("/\D/", "", $cnpj);
+        $cnpj = substr($d, 0, 2) . "." . substr($d, 2, 3) . "." . substr($d, 5, 3) . "/" . substr($d, 8, 4) . "-" . substr($d, 12, 2);
+    }
     $cnpj = ($cnpj != "") ? $cnpj : null;
     $email_sup = ($email_sup != "") ? $email_sup : null;
     $area = ($area != "") ? $area : null;

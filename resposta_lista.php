@@ -41,7 +41,7 @@
                 echo "<tr><td colspan='7' class='text-secondary'>Nenhuma resposta pronta cadastrada.</td></tr>";
             }
             foreach($dados as $linha){
-                $resumo = mb_strimwidth($linha['texto'], 0, 90, "...");
+                $resumo = corta($linha['texto'], 87, "...");
                 echo "
                     <tr>
                         <td>" . $linha['id_resposta'] . "</td>

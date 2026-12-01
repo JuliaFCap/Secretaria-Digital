@@ -32,7 +32,7 @@ Troque a senha depois do primeiro acesso (menu com o nome → **Trocar senha**).
 
 ### Usuários de teste
 
-Todos com a senha **`Teste@123`**. Foram cadastrados pelas telas do sistema e já vêm no `banco.sql`, junto com 7 chamados de exemplo (um em cada status), declarações e mensagens no chat.
+Todos com a senha **`Teste@123`**. Foram cadastrados pelas telas do sistema e já vêm no `banco.sql`, junto com 7 chamados de exemplo (um em cada status), um estágio de exemplo (Mário Ambrósio na Embraer, com documentos enviados e aprovados), declarações e mensagens no chat.
 
 | Nível | Login |
 | --- | --- |
@@ -57,6 +57,7 @@ Todo dado entra no sistema pelas telas de cadastro. O conteúdo inicial que vem 
 | Avisos do mural (4 com imagem) | 5 |
 | Usuários de teste | 17 (com o admin) |
 | Chamados de exemplo | 7 |
+| Estágio de exemplo (com 3 documentos) | 1 |
 
 Tipos, FAQ, respostas, etapas e as artes do mural foram elaborados por Sylvia Helena com base no Regulamento Geral das Fatecs. Os prazos de atendimento são propostas e podem ser ajustados pela secretaria em **Cadastros → Tipos de requerimento**.
 

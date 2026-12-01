@@ -11,7 +11,8 @@
 --
 -- O conteúdo (cursos, tipos de requerimento, FAQ, respostas
 -- prontas, etapas do estágio, avisos do mural, usuários de teste
--- e chamados de exemplo) foi cadastrado pelas telas do sistema
+-- chamados de exemplo e um estágio de exemplo) foi cadastrado
+-- pelas telas do sistema
 -- e exportado junto com a estrutura.
 --
 -- Usuários de teste (senha de todos: Teste@123):
@@ -419,6 +420,10 @@ INSERT INTO `tb_historico` (`id_historico`, `id_chamado`, `id_usuario`, `acao`, 
 INSERT INTO `tb_historico` (`id_historico`, `id_chamado`, `id_usuario`, `acao`, `status_anterior`, `status_novo`, `observacao`, `criado_em`) VALUES (27,7,12,'Aluno avaliou o atendimento com nota 5',NULL,NULL,NULL,'2026-11-30 21:48:39');
 INSERT INTO `tb_documentos` (`id_documento`, `codigo`, `id_aluno`, `tipo`, `emitido_em`, `valido_ate`, `ativo`) VALUES (1,'EE7914A71B760AC9',10,'matricula','2026-11-30 21:48:39','2027-02-28',1);
 INSERT INTO `tb_documentos` (`id_documento`, `codigo`, `id_aluno`, `tipo`, `emitido_em`, `valido_ate`, `ativo`) VALUES (2,'219EB7C290DCAEC7',11,'frequencia','2026-11-30 21:48:39','2027-02-28',1);
+INSERT INTO `tb_estagios` (`id_estagio`, `id_aluno`, `empresa`, `cnpj`, `supervisor`, `email_supervisor`, `area`, `horas_semana`, `data_inicio`, `data_fim`, `situacao`, `criado_em`) VALUES (1,10,'Embraer','07.689.002/0001-89','Arnaldo Silva Silveira','arnaldo.silva@gmail.com','Desenvolvimento de Software',30,'2026-12-01','2027-12-01','em_andamento','2026-12-01 13:59:09');
+INSERT INTO `tb_entregas` (`id_entrega`, `id_estagio`, `id_etapa`, `arquivo`, `nome_original`, `tamanho`, `status`, `observacao`, `id_avaliador`, `avaliado_em`, `criado_em`) VALUES (1,1,1,'20261201165910_679b7d3f6a2d.pdf','Termo_de_Compromisso_Mario.pdf',2062,'aprovado',NULL,5,'2026-12-01 13:59:13','2026-12-01 13:59:10');
+INSERT INTO `tb_entregas` (`id_entrega`, `id_estagio`, `id_etapa`, `arquivo`, `nome_original`, `tamanho`, `status`, `observacao`, `id_avaliador`, `avaliado_em`, `criado_em`) VALUES (2,1,2,'20261201165910_6200d075f216.pdf','Plano_de_Atividades_Mario.pdf',2153,'aprovado',NULL,5,'2026-12-01 13:59:14','2026-12-01 13:59:10');
+INSERT INTO `tb_entregas` (`id_entrega`, `id_estagio`, `id_etapa`, `arquivo`, `nome_original`, `tamanho`, `status`, `observacao`, `id_avaliador`, `avaliado_em`, `criado_em`) VALUES (3,1,3,'20261201165911_0f7f5c4a663a.pdf','Apolice_de_Seguro_Mario.pdf',2108,'enviado',NULL,NULL,NULL,'2026-12-01 13:59:11');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (1,10,1,'sistema','Recebemos sua solicitação. O número do chamado é #1.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (2,3,1,'sistema','Novo chamado #1 na fila.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (3,4,1,'sistema','Novo chamado #1 na fila.',0,0,'2026-11-30 21:48:39');
@@ -439,13 +444,13 @@ INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `ca
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (18,10,4,'sistema','Seu chamado #4 agora está: Em análise.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (19,10,4,'sistema','Nova resposta no seu chamado #4.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (20,10,4,'sistema','Seu chamado #4 agora está: Aguardando coordenação.',1,0,'2026-11-30 21:48:39');
-INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (21,5,4,'sistema','Chamado #4 aguarda o seu parecer.',0,0,'2026-11-30 21:48:39');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (21,5,4,'sistema','Chamado #4 aguarda o seu parecer.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (22,11,5,'sistema','Recebemos sua solicitação. O número do chamado é #5.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (23,3,5,'sistema','Novo chamado #5 na fila.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (24,4,5,'sistema','Novo chamado #5 na fila.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (25,11,5,'sistema','Seu chamado #5 agora está: Em análise.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (26,11,5,'sistema','Seu chamado #5 agora está: Aguardando coordenação.',0,0,'2026-11-30 21:48:39');
-INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (27,5,5,'sistema','Chamado #5 aguarda o seu parecer.',0,0,'2026-11-30 21:48:39');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (27,5,5,'sistema','Chamado #5 aguarda o seu parecer.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (28,11,5,'sistema','Seu chamado #5 agora está: Deferido.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (29,3,5,'sistema','A coordenação deu parecer no chamado #5: Deferido.',0,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (30,13,6,'sistema','Recebemos sua solicitação. O número do chamado é #6.',0,0,'2026-11-30 21:48:39');
@@ -462,6 +467,11 @@ INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `ca
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (41,12,7,'sistema','Seu chamado #7 agora está: Em análise.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (42,12,7,'sistema','Nova resposta no seu chamado #7.',1,0,'2026-11-30 21:48:39');
 INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (43,12,7,'sistema','Seu chamado #7 agora está: Concluído.',1,0,'2026-11-30 21:48:39');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (44,5,NULL,'sistema','Mário Ambrósio enviou o documento \"Termo de Compromisso de Estágio\" do estágio #1.',1,0,'2026-12-01 13:59:10');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (45,5,NULL,'sistema','Mário Ambrósio enviou o documento \"Plano de Atividades de Estágio\" do estágio #1.',1,0,'2026-12-01 13:59:10');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (46,5,NULL,'sistema','Mário Ambrósio enviou o documento \"Apólice de seguro contra acidentes pessoais\" do estágio #1.',1,0,'2026-12-01 13:59:11');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (47,10,NULL,'sistema','Seu documento \"Termo de Compromisso de Estágio\" do estágio foi aprovado.',1,0,'2026-12-01 13:59:13');
+INSERT INTO `tb_notificacoes` (`id_notificacao`, `id_usuario`, `id_chamado`, `canal`, `mensagem`, `lida`, `enviada`, `criado_em`) VALUES (48,10,NULL,'sistema','Seu documento \"Plano de Atividades de Estágio\" do estágio foi aprovado.',1,0,'2026-12-01 13:59:14');
 INSERT INTO `tb_chat` (`id_chat`, `id_remetente`, `id_destinatario`, `mensagem`, `lida`, `criado_em`) VALUES (1,3,NULL,'Boa noite, equipe! Kanban em dia.',0,'2026-11-30 21:48:39');
 INSERT INTO `tb_chat` (`id_chat`, `id_remetente`, `id_destinatario`, `mensagem`, `lida`, `criado_em`) VALUES (2,5,NULL,'Obrigada, Sofia. Parecer do #5 já registrado.',0,'2026-11-30 21:48:39');
 INSERT INTO `tb_chat_geral_lido` (`id_usuario`, `ultimo_id`) VALUES (3,1);
@@ -497,5 +507,14 @@ INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_
 INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (29,10,'login','tb_usuarios',10,'Entrou no sistema','127.0.0.1','2026-11-30 21:48:39');
 INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (30,10,'emissao','tb_documentos',1,'Declaração de matricula, código EE7914A71B760AC9','127.0.0.1','2026-11-30 21:48:39');
 INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (31,3,'emissao','tb_documentos',2,'Declaração de frequencia, código 219EB7C290DCAEC7','127.0.0.1','2026-11-30 21:48:39');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (32,10,'login','tb_usuarios',10,'Entrou no sistema','127.0.0.1','2026-12-01 13:59:08');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (33,10,'cadastro','tb_estagios',1,'Estágio em Embraer','127.0.0.1','2026-12-01 13:59:09');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (34,10,'envio','tb_entregas',1,'Documento de estágio: Termo de Compromisso de Estágio','127.0.0.1','2026-12-01 13:59:10');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (35,10,'envio','tb_entregas',2,'Documento de estágio: Plano de Atividades de Estágio','127.0.0.1','2026-12-01 13:59:10');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (36,10,'envio','tb_entregas',3,'Documento de estágio: Apólice de seguro contra acidentes pessoais','127.0.0.1','2026-12-01 13:59:11');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (37,5,'login','tb_usuarios',5,'Entrou no sistema','127.0.0.1','2026-12-01 13:59:12');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (38,5,'avaliacao','tb_entregas',1,'Termo de Compromisso de Estágio: Aprovado','127.0.0.1','2026-12-01 13:59:13');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (39,5,'avaliacao','tb_entregas',2,'Plano de Atividades de Estágio: Aprovado','127.0.0.1','2026-12-01 13:59:14');
+INSERT INTO `tb_auditoria` (`id_auditoria`, `id_usuario`, `acao`, `tabela`, `id_registro`, `detalhes`, `ip`, `criado_em`) VALUES (40,10,'login','tb_usuarios',10,'Entrou no sistema','127.0.0.1','2026-12-01 13:59:20');
 
 SET FOREIGN_KEY_CHECKS = 1;

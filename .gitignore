@@ -16,3 +16,7 @@ uploads/modelos/*
 uploads/estagio/*
 !uploads/estagio/.htaccess
 !uploads/estagio/.gitkeep
+# documentos do estágio de exemplo (Mário Ambrósio) que vêm com o banco.sql
+!uploads/estagio/20261201165910_6200d075f216.pdf
+!uploads/estagio/20261201165910_679b7d3f6a2d.pdf
+!uploads/estagio/20261201165911_0f7f5c4a663a.pdf

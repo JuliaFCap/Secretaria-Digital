@@ -269,6 +269,9 @@
         if($url == "" || $apikey == ""){
             return array("codigo" => 0, "resposta" => null);
         }
+        if(!function_exists("curl_init")){
+            return array("codigo" => 0, "resposta" => array("message" => "Extensão curl do PHP desligada"));
+        }
         $curl = curl_init($url . $caminho);
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $metodo);
         curl_setopt($curl, CURLOPT_HTTPHEADER, array("apikey: " . $apikey, "Content-Type: application/json"));
@@ -326,7 +329,7 @@
                 $erro .= " - " . $detalhe;
             }
         }
-        salva_config($con, "whatsapp_ultimo_erro", date("d/m/Y H:i") . " · " . mb_substr($erro, 0, 200));
+        salva_config($con, "whatsapp_ultimo_erro", date("d/m/Y H:i") . " · " . corta($erro, 200));
         return false;
     }
 
@@ -489,6 +492,44 @@
         }
     }
 
+    // Tipo real do arquivo enviado. Usa a extensão fileinfo do PHP quando ela está ligada;
+    // sem ela (comum em XAMPP com php.ini alterado), confere a assinatura dos primeiros bytes
+    function tipo_arquivo($caminho){
+        if(function_exists("finfo_open")){
+            $info = finfo_open(FILEINFO_MIME_TYPE);
+            $tipo = finfo_file($info, $caminho);
+            finfo_close($info);
+            return $tipo;
+        }
+        $ini = (string)file_get_contents($caminho, false, null, 0, 8);
+        if(strncmp($ini, "%PDF", 4) == 0){
+            return "application/pdf";
+        }
+        if(strncmp($ini, "\x89PNG", 4) == 0){
+            return "image/png";
+        }
+        if(strncmp($ini, "\xFF\xD8\xFF", 3) == 0){
+            return "image/jpeg";
+        }
+        if(strncmp($ini, "PK\x03\x04", 4) == 0){
+            return "application/zip";
+        }
+        if(strncmp($ini, "\xD0\xCF\x11\xE0", 4) == 0){
+            return "application/msword";
+        }
+        return "application/octet-stream";
+    }
+
+    // Corta um texto em UTF-8 sem depender da extensão mbstring
+    function corta($texto, $tamanho, $fim = ""){
+        $texto = (string)$texto;
+        preg_match_all("/./us", $texto, $letras);
+        if(count($letras[0]) <= $tamanho){
+            return $texto;
+        }
+        return implode("", array_slice($letras[0], 0, $tamanho)) . $fim;
+    }
+
     // Upload de anexo do chamado (PDF, PNG ou JPG até 2 MB)
     // devolve array com nome original, nome salvo e tamanho, ou null se não houver arquivo válido
     function envia_anexo($campo, $pasta){
@@ -497,7 +538,7 @@
         }
         $tam = $_FILES[$campo]['size'];
         $origem = $_FILES[$campo]['tmp_name'];
-        $tipo = mime_content_type($origem);
+        $tipo = tipo_arquivo($origem);
         $tipos = array("application/pdf" => ".pdf", "image/png" => ".png", "image/jpeg" => ".jpg");
         if($tam > (2*1024*1024)){
             $_SESSION['erro'] = "Erro! Arquivo muito grande (máximo 2 MB).";
@@ -536,7 +577,7 @@
         }
         $tam = $_FILES[$campo]['size'];
         $origem = $_FILES[$campo]['tmp_name'];
-        $tipo = mime_content_type($origem);
+        $tipo = tipo_arquivo($origem);
         $ext = strtolower(pathinfo($_FILES[$campo]['name'], PATHINFO_EXTENSION));
         $permitidos = array(
             "pdf" => array("application/pdf"),
@@ -693,7 +734,7 @@
         }
         $tam = $_FILES[$campo]['size'];
         $origem = $_FILES[$campo]['tmp_name'];
-        $tipo = mime_content_type($origem);
+        $tipo = tipo_arquivo($origem);
         if($tam > (2*1024*1024)){
             $_SESSION['erro'] = "Erro! Imagem muito grande (máximo 2 MB).";
             return "";

@@ -24,7 +24,7 @@
     if(!file_exists($caminho)){
         die("Arquivo não encontrado no servidor");
     }
-    header("Content-Type: " . mime_content_type($caminho));
+    header("Content-Type: " . tipo_arquivo($caminho));
     header("Content-Disposition: inline; filename=\"" . str_replace('"', "", $entrega['nome_original']) . "\"");
     header("Content-Length: " . filesize($caminho));
     header("X-Content-Type-Options: nosniff");

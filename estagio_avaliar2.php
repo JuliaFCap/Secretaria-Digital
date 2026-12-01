@@ -54,7 +54,7 @@
     $aviso = ($resultado == "aprovado")
         ? "Seu documento \"" . $entrega['etapa'] . "\" do estágio foi aprovado."
         : "Seu documento \"" . $entrega['etapa'] . "\" do estágio precisa de correção: " . $obs;
-    notifica($con, $estagio['id_aluno'], null, mb_substr($aviso, 0, 250));
+    notifica($con, $estagio['id_aluno'], null, corta($aviso, 250));
     $_SESSION['msg'] = "Avaliação registrada: " . strtolower(nome_status_entrega($resultado)) . ".";
     header("location: estagio_ver.php?id=$id");
 ?>

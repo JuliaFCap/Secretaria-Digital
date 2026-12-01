@@ -1,5 +1,6 @@
 <?php
     // Devolve em JSON as mensagens novas de uma conversa (usado pela atualização automática do chat)
+    ini_set("display_errors", "0");//um aviso do PHP na tela quebraria o JSON e o chat pararia de atualizar
     session_start();
     require_once("conecta.php");
     require_once("funcoes.php");

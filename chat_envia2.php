@@ -5,7 +5,7 @@
     verifica_nivel(["secretaria", "coordenacao", "admin"]);
     $com = (int)($_POST['hidcom'] ?? 0);//prevenção de ataque
     $mensagem = trim(strip_tags((string)($_POST['txtmensagem'] ?? "")));
-    $mensagem = mb_substr($mensagem, 0, 1000);
+    $mensagem = corta($mensagem, 1000);
     if($mensagem == ""){
         header("location: chat.php" . ($com > 0 ? "?com=$com" : ""));
         exit;
