@@ -15,7 +15,7 @@ Projeto de Curricularização da Extensão · 4º semestre de ADS · Identidade 
 
 ## Instalação
 
-1. Copie a pasta `secretaria-digital` para `C:\xampp\htdocs\`.
+1. Copie a pasta `secretaria-digital` para a pasta `htdocs` do XAMPP (Windows: `C:\xampp\htdocs\`; macOS: `/Applications/XAMPP/xamppfiles/htdocs/`).
 2. No painel do XAMPP, inicie o **Apache** e o **MySQL**.
 3. Abra `http://localhost/phpmyadmin`, vá na aba **Importar** e envie o arquivo `banco.sql` (ou cole o conteúdo na aba **SQL** e clique em Executar).
    O script **apaga e recria** o banco `secretaria_digital` com as 19 tabelas, o administrador do primeiro acesso e o conteúdo inicial. Rode só na instalação.
@@ -84,7 +84,7 @@ O telefone é obrigatório para alunos e secretaria, mas opcional para coordena�
 | Requisito | Onde está |
 | --- | --- |
 | PHP procedural, sem orientação a objetos | Todo o código usa funções; banco com `mysqli_*` procedural |
-| MySQL/MariaDB | `banco.sql` (diagrama em `docs/diagrama_banco.png`) |
+| MySQL/MariaDB | `banco.sql` (diagrama em `docs/Diagrama_banco.png`) |
 | Framework CSS | Bootstrap 5 (`css/bootstrap.min.css`) + `css/estilo.css` |
 | Página inicial `index.php` | Login, mural de avisos e FAQ |
 | Cabeçalho e rodapé idênticos | `cabecalho.php` e `rodape.php` incluídos em todas as páginas |
@@ -105,7 +105,7 @@ O padrão de nomes segue o das aulas: `entidade_acao.php`.
 | `conecta.php` | Conexão com o banco |
 | `funcoes.php` | Funções do sistema (segurança, sessão, histórico, upload, ordenação) |
 | `banco.sql` | Script de geração do banco (estrutura + administrador + conteúdo inicial) |
-| `docs/diagrama_banco.png` | Diagrama do banco de dados |
+| `docs/Diagrama_banco.png` | Diagrama do banco de dados |
 | `setup_admin.php` | Cria um administrador se o banco ficar sem nenhum |
 | `cabecalho.php`, `rodape.php` | Cabeçalho e rodapé de todas as páginas |
 | `index.php`, `login.php`, `logout.php`, `painel.php` | Entrada no sistema |
